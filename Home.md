@@ -10,6 +10,7 @@ width,height?: case
 
 root:
 	expression_block
+		| decision (string)
 		| OR_list
 			(item)
 				| AND mapping (expressions)
@@ -20,7 +21,7 @@ root:
 						(key)
 							| anyIsTrue (keyword)
 						(val)
-							| expression_block
+							| OR_list of AND mapping (expressions)
 					| (normal pair)
 						(key)
 							| property !string
@@ -58,6 +59,7 @@ root:
 								(item)
 									| operator
 			(last key-val pair):
+				(THEN PAIR TODO DESCRIBE)
 				(decision_pair)
 					(key)
 						| decide (keyword)
@@ -81,6 +83,9 @@ should we allow
 		width: 300
 		template: Happiness
 
+Should we allow:
+	- between: [5,10]
+	  then: DECISION #instead of decide: DECISION
 						
 backlog support:
 	first_name:
